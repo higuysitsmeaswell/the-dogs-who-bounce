@@ -33,7 +33,16 @@ def update(dt):
     #constant acceleration formula 
     if ball1.y>HEIGHT-ball1.radius:
         ball1.y = HEIGHT-ball1.radius
+        #inelastic collision
         ball1.vy = -ball1.vy*0.9
     ball1.x += ball1.vx*dt
+    if ball1.x>WIDTH-ball1.radius or ball1.x<ball1.radius:
+        ball1.x = ball1.radius
+        ball1.vx = -ball1.vx
+
+def on_key_down(key):
+    if key == keys.SPACE:
+        ball1.vy = -500
+    
 
 pgzrun.go()
